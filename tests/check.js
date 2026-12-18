@@ -1,0 +1,14 @@
+const {inspect,identify}=require('../engine');
+const assert=require('node:assert/strict');
+const demo=inspect(require('node:fs').readFileSync(__dirname+'/../samples/demo.txt','utf8'));
+assert.equal(demo.score,80);
+assert.equal(demo.hits.length,4);
+assert(!JSON.stringify(demo).includes('DEMO_ONLY'));
+assert.equal(inspect('ordinary text').score,0);
+assert.equal(inspect('password=example123\n'.repeat(5)).score,100);
+assert.equal(inspect('hello\r\n-----BEGIN PRIVATE KEY-----').hits[0].line,2);
+const id='a'.repeat(32), mark='[Copy ref: '+id+']';
+assert.match(identify(mark,new Map([[id,'Team-A']])),/Team-A/);
+assert.match(identify(mark,new Map()),/Unknown/);
+assert.match(identify(mark+mark,new Map()),/exactly one/);
+console.log('9 checks passed');

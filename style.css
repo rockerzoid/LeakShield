@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#182d40;font:15px/1.5 system-ui,sans-serif}
+header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#102c39;color:white;justify-content:space-between;padding:19px max(5%,(100% - 1060px)/2);font-size:23px}
+small{font:bold 11px monospace;letter-spacing:1px;color:#77e9c7}
+main{width:min(90%,1060px);margin:24px auto}nav{border-bottom:1px solid #cfdae1}nav button{border-radius:0;border-bottom:3px solid transparent}nav .active{border-color:#008579;color:#007469}
+button,.btn{font:600 14px system-ui;background:none;color:#426076;padding:10px 13px;cursor:pointer;border:0;border-radius:7px}button:hover,.btn:hover{background:#daf1ed}button:disabled{opacity:.45}.primary,.primary:hover{background:#00786e;color:white}.btn{border:1px solid #ccdae4}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.5px;margin:22px 0 0}p,footer,span{color:#51697c;margin:5px 0 20px}h2{margin:0}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}article{background:white;border:1px solid #dce4ea;border-radius:15px;padding:22px;margin-bottom:18px;min-width:0}b{font-size:17px}.row>:first-child{margin-right:auto}
+textarea,input{width:100%;font:14px/1.65 monospace;border:1px solid #cfdce4;border-radius:9px;background:#f7fafc;padding:13px;margin:12px 0}textarea{resize:vertical;height:185px}#ring{width:112px;height:112px;background:conic-gradient(#008579 var(--arc,0%),#e5eef2 0);border-radius:50%;display:grid;place-items:center}#score{background:white;width:90px;text-align:center;line-height:90px;border-radius:50%;font-size:31px}.meter{justify-content:center;gap:24px;margin:15px 0}.meter #ring{margin:0}
+.entry{padding:9px 0;border-top:1px solid #edf1f4;font-size:14px;overflow-wrap:anywhere}.High{color:#b32845}.Medium{color:#905307}.Low{color:#006e64}footer{font-size:13px;margin-top:24px}#match,#issued{margin:15px 0;overflow-wrap:anywhere}
+@media(max-width:720px){.grid{display:block}article{padding:14px}button,.btn{padding:9px;font-size:13px}nav{gap:2px}}

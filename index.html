@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'">
+<title>LeakLens • Local document review</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><header><strong>◈ &nbsp;LeakLens</strong><small>● &nbsp; OFFLINE WORKSPACE</small></header>
+<main>
+<nav><button class="active">Scan</button><button>Trace a copy</button><button>History</button></nav>
+<section><h1>Document review</h1><p>Check authorized text for sensitive information before sharing it.</p>
+<div class="grid"><article><div class="row"><b>Source text</b><button id="demo">Load example</button></div>
+<textarea id="source" maxlength="200000" placeholder="Paste authorized text or open a UTF-8 text file. Use dummy secrets for testing."></textarea>
+<div class="row"><label class="btn">Open file<input type="file" accept=".txt,.md,.csv,.json,.log" hidden></label><button id="clear">Clear</button><button class="primary" id="scan">Run scan →</button></div></article>
+<article><b>Review priority</b><div class="row meter"><div id="ring"><strong id="score">—</strong></div><div><h2 id="level">Ready</h2><span id="count">No scan yet</span></div></div>
+<div id="bars"></div></article></div>
+<article><div class="row"><b>Findings</b><button disabled id="report">Export CSV ↓</button></div><p id="alert" role="status">Values stay hidden in findings and exports.</p><div id="list"></div></article>
+</section>
+<section hidden><h1>Trace a copy</h1><p>Give each recipient a distinct text copy. Keep the private register separate from shared files.</p>
+<div class="grid"><article><b>1 &nbsp; Issue a copy</b><textarea id="original" maxlength="200000" placeholder="Original document text"></textarea><input id="recipient" maxlength="48" placeholder="Recipient alias, e.g. Team-A"><button id="issue" class="primary">Download copy</button><p id="issued" role="status"></p><button id="save">Save private register</button></article>
+<article><b>2 &nbsp; Check a recovered copy</b><textarea id="found" maxlength="201000" placeholder="Paste the recovered text including its reference line"></textarea><div class="row"><label class="btn">Load register<input id="reg" type="file" hidden accept=".json"></label><button class="primary" id="trace">Check copy</button></div><p id="match" role="status"></p></article></div>
+<p>References can be removed or forged. A match identifies a copy and cannot establish who shared it. Reloading clears the register.</p></section>
+<section hidden><h1>Session history</h1><p>Only counts, scores and timestamps are kept for this session. Reload to reset.</p><article><div id="records">No scans yet.</div></article></section>
+<footer>LeakLens &nbsp; / &nbsp; Local prototype &nbsp; • &nbsp; Review signals manually. A clean scan cannot guarantee safety.</footer></main>
+<script src="engine.js"></script><script src="app.js"></script></body></html>

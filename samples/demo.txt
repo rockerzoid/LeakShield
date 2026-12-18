@@ -1,0 +1,5 @@
+Quarterly briefing • training example
+Owner: analyst@example.invalid
+Backup: team@example.invalid
+api_key = DEMO_ONLY_0000
+Mobile: 9876500000
